@@ -1,8 +1,7 @@
 "use strict";
 /* ============ التواريخ والعدّ التنازلي ============ */
 const EV=[["2026-10-06","فتح التسجيل وبدء الاختبار التجريبي","Registration & pilot test open","6 أكتوبر 2026","Oct 6, 2026"],
-["2026-11-22","إغلاق التسجيل","Registration closes","22 نوفمبر 2026","Nov 22, 2026"],
-["2026-11-29","نهاية الاختبار التجريبي","Pilot test ends","29 نوفمبر 2026","Nov 29, 2026"],
+["2026-11-29","نهاية الاختبار التجريبي (آخر يوم للتدريب بالنموذج الجديد)","Pilot test ends (last day to practice on the new model)","29 نوفمبر 2026","Nov 29, 2026",1],
 ["2026-12-05","الاختبار الرسمي · 60 دقيقة · عن بُعد","Official exam · 60 min · online","5 ديسمبر 2026 · 2:00 م","Sat, Dec 5, 2026 · 2:00 PM",1],
 ["2027-01-05","إعلان النتائج","Results announced","5 يناير 2027","Jan 5, 2027"],
 ["2027-02-05","تسليم الميداليات","Medals handover","5 فبراير 2027","Feb 5, 2027"]];
@@ -33,8 +32,9 @@ const navHTML=()=>`<button class="tab" data-v="home" aria-current="${view==='hom
 
 function homeHTML(){
   const tot=P.reduce((a,p)=>a+p.lv.length,0),sv=P.reduce((a,p)=>a+p.lv.filter(x=>x==='s').length,0),dc=P.reduce((a,p)=>a+p.levels.filter(l=>l.st==='s').length,0);
-  const rl=left("2026-11-22"),pts=P.reduce((x,p)=>x+ptsP(p,(q,i)=>q.lv[i]==='s'?'solved':'todo'),0);
-  const reg=rl>=0?`${S("التسجيل مفتوح حتى 22 نوفمبر 2026","Registration is open until Nov 22, 2026")} ${cd(rl)}`:S("انتهى موعد التسجيل (22 نوفمبر 2026).","Registration has closed (Nov 22, 2026).");
+  const pts=P.reduce((x,p)=>x+ptsP(p,(q,i)=>q.lv[i]==='s'?'solved':'todo'),0);
+  const pl0=left("2026-11-29"),el0=left("2026-12-05");
+  const reg=pl0>=0?`${S("قيد التدريب · اختبار تجريبي حتى 29 نوفمبر 2026","In training · pilot test until Nov 29, 2026")} ${cd(pl0)}`:el0>=0?`${S("الاختبار الرسمي: السبت 5 ديسمبر 2026 · 2:00 م","Official exam: Sat, Dec 5, 2026 · 2:00 PM")} ${cd(el0)}`:S("إعلان النتائج: 5 يناير 2027","Results: Jan 5, 2027");
   const steps=[["سجّل في المسابقة عبر رابط التسجيل.","Register for the contest via the registration link."],["استلم رمز الطالب (<bdi>Student Code</bdi>) عبر الرسائل النصية أو البريد.","Receive your Student Code by SMS or email."],["عبّئ نموذج بيانات المدرسة.","Fill in the school data form."],["تدرّب، ثم الاختبار التجريبي، ثم الاختبار الرسمي.","Practice, then the pilot test, then the official exam."]];
   const why=[["🧩","التفكير الحاسوبي","Computational thinking","مسائل قصيرة تنمّي التفكيك والتجريد والخوارزميات.","Short tasks that build decomposition, abstraction and algorithmic thinking."],["🧠","حل المسائل","Problem solving","تتبّع، بحث منظّم، وعمل عكسي بدل التخمين.","Tracing, systematic search and working backwards instead of guessing."],["💻","دون برمجة مسبقة","No prior programming","تعتمد المسائل على المنطق لا على لغة برمجة بعينها.","Tasks rely on logic, not on any particular programming language."],["🏅","مستويات ونقاط","Levels & points","كل مسألة بأربعة مستويات متدرّجة في الصعوبة.","Each problem comes in four levels of rising difficulty."]];
   return `
@@ -48,9 +48,11 @@ function homeHTML(){
 <div class="callout">${reg}</div></div>
 <div class="sponsor"><div class="sl"><b>${S("الراعي الرسمي","Official Sponsor")}</b><p>${B("موهبة — المؤسسة المنظِّمة للمسابقة.","Mawhiba — the organization running the contest.")}</p></div><img src="logo-mawhiba.png" alt="Mawhiba"></div>
 
+${cardsHTML()}
+
 <h2>${S("ما هي بيبراس موهبة؟","What is Bebras Mawhiba?")}</h2>
 <div class="card"><p>${B("مسابقة في التفكير الحاسوبي وحل المسائل لطلاب المدارس، تنظّمها موهبة، وتُجرى عن بُعد عبر الإنترنت. لا تتطلّب معرفة مسبقة بلغة برمجة، وإنما قدرة على التحليل والتتبّع والبحث المنظّم.","A computational-thinking and problem-solving contest for school students, organized by Mawhiba and held online. It needs no prior programming knowledge, only the ability to analyze, trace and search systematically.")}</p>
-<p class="mut">${B("الاختبار الرسمي: السبت 5 ديسمبر 2026، الساعة 2:00 م، مدته 60 دقيقة.","Official exam: Saturday, Dec 5, 2026, 2:00 PM, 60 minutes.")}</p></div>
+${left("2026-12-05")>=0?`<p class="mut">${B("الاختبار الرسمي: السبت 5 ديسمبر 2026، الساعة 2:00 م، مدته 60 دقيقة.","Official exam: Saturday, Dec 5, 2026, 2:00 PM, 60 minutes.")}</p>`:""}</div>
 <h2>${S("نظام النقاط","Scoring")}</h2>
 <div class="grid g4"><div class="card"><div class="stat">400</div><p class="mut">${B("مجموع نقاط المسابقة (10 مسائل)","total contest points (10 problems)")}</p></div><div class="card"><div class="stat">40</div><p class="mut">${B("نقطة لكل مسألة","points per problem")}</p></div><div class="card"><div class="stat">10</div><p class="mut">${B("نقاط لكل مستوى (4 مستويات)","points per level (4 levels)")}</p></div><div class="card"><div class="stat">★ 4</div><p class="mut">${B("حلّ المستوى الرابع يمنح الـ40 كاملة للمسألة دون الحاجة لحلّ المستويات قبله.","Solving level 4 earns the full 40 for the problem, without having to solve the earlier levels.")}</p></div></div>
 <div class="callout">${B("ملاحظة: إن كنتَ واثقاً من حلّ المستوى الرابع فابدأ به مباشرة؛ فالزمن محدود (60 دقيقة).","Note: if you are confident you can solve level 4, start with it directly; time is limited (60 minutes).")}</div>
@@ -60,7 +62,7 @@ function homeHTML(){
 <div class="gal">${GAL.map(([id,ar,en])=>{const p=P.find(x=>x.id===id),n=p.lv.filter((_,i)=>cur(p,i)==='solved').length;return `<a class="gcard" href="#tracker" data-open="${id}"><b>${B(ar,en)}</b><img src="th-${id}.png" alt="${en}"><span class="stars" aria-label="${n}/4">${'★'.repeat(n)}<i>${'★'.repeat(4-n)}</i></span></a>`}).join('')}</div>
 
 <h2>${S("المواعيد المهمة","Key dates")}</h2>
-<div class="tl">${EV.map(e=>`<div class="ev ${e[5]?'hot':''}"><div><b>${B(e[1],e[2])}</b></div><div class="d">${B(e[3],e[4])}${cd(left(e[0]))}</div></div>`).join('')}</div>
+<div class="tl">${EV.filter(e=>left(e[0])>=0).map(e=>`<div class="ev ${e[5]?'hot':''}"><div><b>${B(e[1],e[2])}</b></div><div class="d">${B(e[3],e[4])}${cd(left(e[0]))}</div></div>`).join('')}</div>
 
 <h2>${S("كيف تشارك؟","How to join")}</h2>
 <div class="grid g2">${steps.map((s,i)=>`<div class="card step"><span class="num">${i+1}</span><div>${B(s)}</div></div>`).join('')}</div>
@@ -69,7 +71,12 @@ function homeHTML(){
 <div class="grid g4">${why.map(w=>`<div class="card"><div class="ico">${w[0]}</div><h3>${B(w[1],w[2])}</h3><p class="mut">${B(w[3],w[4])}</p></div>`).join('')}</div>
 
 <h2>${S("روابط مهمة","Important links")}</h2>
-<div class="grid g2 linkc"><div class="card"><h3>${S("التدريب والاختبار التجريبي","Practice & pilot test")}</h3><p><a href="https://english.bebrasksa.org/" target="_blank" rel="noopener">english.bebrasksa.org</a></p><p class="mut">${B("رابط التدريب على نماذج السنوات السابقة، وهو أيضاً رابط إجراء الاختبار التجريبي لهذا العام: تسجيل الدخول بكود الطالب الرسمي يمنح الطالب الوصول إلى نموذج مسائل 2026 لإجراء الاختبار التجريبي.","The link for practicing on past years' papers, and also the link for taking this year's pilot test: logging in with the official Student Code gives the student access to the 2026 problem set for the pilot test.")}</p></div><div class="card"><h3>${S("التسجيل","Registration")}</h3><p><a href="https://bebrasksa.org/bebras-register" target="_blank" rel="noopener">bebrasksa.org/bebras-register</a></p></div></div>`;
+<div class="grid g2 linkc"><div class="card"><h3>${S("التدريب والاختبار التجريبي","Practice & pilot test")}</h3><p><a href="https://english.bebrasksa.org/" target="_blank" rel="noopener">english.bebrasksa.org</a> · <a href="https://arabic.bebrasksa.org/" target="_blank" rel="noopener">arabic.bebrasksa.org</a></p><ol class="mut">
+<li>${B("افتح الرابط، ثم اضغط <b>«Start a contest»</b> لدخول وضع التدريب (الاختبار التجريبي).","Open the link, then tap <b>“Start a contest”</b> to enter training mode (the pilot test).")}</li>
+<li>${B("أدخل <b>كود الطالب</b> الخاص بك في خانة <b>Input the contest code</b>.","Enter your own <b>Student Code</b> in the <b>Input the contest code</b> field.")}</li>
+<li>${B("المفترض أن يظهر <b>اسمك وبياناتك الصحيحة</b> مع <b>نموذج 2025–2026</b> للتدريب.","Your <b>name and correct details</b> should appear, with the <b>2025–2026 practice model</b>.")}</li></ol>
+<p class="mut">${B("إن لم يدخل: حدّث المتصفح، أو احذف ملفات الكوكيز المؤقتة، أو جرّب جهازاً آخر بالرابط نفسه. للدعم على مدار الساعة عبر واتساب فقط: 920014025.","If it won't open: refresh the browser, clear temporary cookies, or try another device with the same link. 24/7 support via WhatsApp only: 920014025.")}</p>
+<p class="mut">${B("بحسب إفادة فريق موهبة للتدريب بكود الطالب، وبيانات الموقع الرسمي bebrasksa.org.","Per Mawhiba team guidance on practicing with the Student Code, and the official site bebrasksa.org.")}</p></div><div class="card"><h3>${S("التسجيل","Registration")}</h3><p><a href="https://bebrasksa.org/bebras-register" target="_blank" rel="noopener">bebrasksa.org/bebras-register</a></p></div></div>`;
 }
 
 function trackerShell(){return `
@@ -80,7 +87,8 @@ function trackerShell(){return `
 <div id="list"></div>`}
 
 const NEON=["#00f5d4","#ff2bd6","#ffe600","#39ff14","#00b7ff","#ff7a00","#b967ff","#ff3860"];
-const patternsHTML=()=>`<h2>${S("أنماط التفكير","Thinking patterns")}</h2><p class="mut">${B("الأنماط التي تكرّرت في حلول المسائل المسجّلة.","The patterns that recurred across the recorded solutions.")}</p><div class="grid g2">${PAT.map(([a,b,e,f],i)=>`<div class="card neon" style="--n:${NEON[i%8]}"><h3>${B(a,e)}</h3><p class="mut">${B(b,f)}</p></div>`).join('')}</div>`;
+const patOpen=new Set();
+const patternsHTML=()=>`<h2>${S("أنماط التفكير","Thinking patterns")}</h2><p class="mut">${B("الأنماط التي تكرّرت في حلول المسائل المسجّلة. اضغط على أي بطاقة لتظهر تلميحات تقرّب لك مفهومها.","The patterns that recurred across the recorded solutions. Tap any card to see hints that make the idea easier to grasp.")}</p><div class="pgrid">${PAT.map(([a,b,e,f],i)=>{const h=PATH[i],op=patOpen.has(i);return `<article class="pc${op?' open':''}" style="--n:${NEON[i%8]}"><button class="pc-h" type="button" data-pat="${i}" aria-expanded="${op}" aria-controls="pc-${i}"><span class="pc-ic" aria-hidden="true">${h[0]}<span class="pc-num">${i+1}</span></span><span class="pc-t"><b>${B(a,e)}</b><span class="pc-d">${B(b,f)}</span></span><span class="pc-chev" aria-hidden="true">⌄</span></button><div class="pc-p" id="pc-${i}"${op?'':' hidden'}><div class="pc-hint"><span class="pc-k">💡 ${S("فكرة قريبة","A familiar picture")}</span>${B(h[1])}</div><div class="pc-hint"><span class="pc-k">❓ ${S("اسأل نفسك","Ask yourself")}</span>${B(h[2])}</div><div class="pc-hint"><span class="pc-k">🚀 ${S("ابدأ بـ","Start with")}</span>${B(h[3])}</div></div></article>`}).join('')}</div>`;
 
 const footHTML=()=>`<div class="flogos"><img src="logo-forsan.png" alt="Dar Al-Forsan"><img src="logo-diploma.png" alt="Diploma Section"><img src="logo-mawhiba.png" alt="Mawhiba" class="wide"><img src="logo-bebras.png" alt="Bebras Mawhiba 2026"></div><b>${S("مدارس دار الفرسان · قسم الدبلوما — بنين","Dar Al-Forsan Schools · Diploma Section – Boys")}</b><small>${S("تنظيم المسابقة: موهبة","Contest organizer: Mawhiba")}</small>`;
 
@@ -136,12 +144,12 @@ function render(){
 
 /* ============ شريط الأخبار: مواعيد التسجيل + أخبار + نصائح ============ */
 function tickItems(){
-  const it=[];const rl=left("2026-11-22"),pl=left("2026-11-29"),el=left("2026-12-05");
-  if(rl>=0)it.push(["r",["التسجيل مفتوح حتى 22 نوفمبر 2026"+(rl<=7?` (متبقٍّ ${rl} يوم)`:""),"Registration is open until Nov 22, 2026"+(rl<=7?` (${rl} day(s) left)`:"")]]);
-  if(pl>=0)it.push(["r",["الاختبار التجريبي حتى 29 نوفمبر 2026","The pilot test runs until Nov 29, 2026"]]);
+  const it=[];const pl=left("2026-11-29"),el=left("2026-12-05");
+  if(pl>=0)it.push(["r",["قيد التدريب · اختبار تجريبي حتى 29 نوفمبر 2026"+(pl===0?" (آخر يوم)":pl<=7?` (متبقٍّ ${pl===1?"يوم":pl===2?"يومان":pl+" أيام"})`:""),"In training · pilot test until Nov 29, 2026"+(pl===0?" (last day)":pl<=7?` (${pl} day(s) left)`:"")]]);
   if(el>=0)it.push(["n",["الاختبار الرسمي: السبت 5 ديسمبر 2026 · 2:00 م · 60 دقيقة · عن بُعد","Official exam: Sat, Dec 5, 2026 · 2:00 PM · 60 min · online"]]);
-  it.push(["n",["إعلان النتائج 5 يناير 2027 · تسليم الميداليات 5 فبراير 2027","Results Jan 5, 2027 · Medals Feb 5, 2027"]]);
-  it.push(["n",["التدريب على نماذج السنوات السابقة وإجراء الاختبار التجريبي: english.bebrasksa.org (بكود الطالب الرسمي)","Practice on past papers and take the pilot test: english.bebrasksa.org (with your official Student Code)"]]);
+  if(left("2027-02-05")>=0)it.push(["n",["إعلان النتائج 5 يناير 2027 · تسليم الميداليات 5 فبراير 2027","Results Jan 5, 2027 · Medals Feb 5, 2027"]]);
+  if(pl>=0)it.push(["n",["للتدريب: افتح english.bebrasksa.org ← اضغط Start a contest ← أدخل كود الطالب لخوض الاختبار التجريبي (وضع التدريب)","To practice: open english.bebrasksa.org → tap Start a contest → enter your Student Code to take the pilot test (training mode)"]]);
+  if(pl>=0)it.push(["t",["لم يدخل الكود؟ حدّث المتصفح، أو احذف الكوكيز المؤقتة، أو جرّب جهازاً آخر. الدعم 24/7 عبر واتساب: 920014025","Can't log in? Refresh, clear temporary cookies, or try another device. 24/7 WhatsApp support: 920014025"]]);
   it.push(["n",["400 نقطة للمسابقة · 40 لكل مسألة · حلّ المستوى الرابع يمنح الـ40 كاملة","400 points in total · 40 per problem · solving level 4 earns the full 40"]]);
   [["تتبّع الحل بجدول على الورق قبل أن تُدخل إجابتك.","Trace the solution in a table on paper before you enter your answer."],
    ["الإجابات المُدخلة على المنصة تُحتسب، فتحقق منها ذهنياً أولاً.","Answers entered on the platform are counted, so verify them mentally first."],
@@ -152,7 +160,7 @@ function tickItems(){
   ].forEach(x=>it.push(["t",x]));
   return it;
 }
-const TKL={r:["التسجيل","Registration"],n:["أخبار","News"],t:["نصيحة","Tip"]};
+const TKL={r:["التدريب","Training"],n:["أخبار","News"],t:["نصيحة","Tip"]};
 function tickerHTML(){
   const grp=hid=>`<span class="grp"${hid?' aria-hidden="true"':''}>${tickItems().map(([k,[a,e]])=>`<span class="it" dir="${mode==='en'?'ltr':'rtl'}"><span class="lb ${k==='r'?'':k}">${ST(TKL[k][0],TKL[k][1])}</span><span>${mode==='en'?e:mode==='ar'?a:`${a} <span class="eni" style="margin:0 .3em">· ${e}</span>`}</span></span>`).join('')}</span>`;
   return `<button class="tkp" id="tkp" aria-pressed="false" aria-label="${ST('إيقاف/تشغيل الشريط','Pause/play the ticker')}" title="${ST('إيقاف/تشغيل','Pause/play')}">❚❚</button><div class="vp" tabindex="0"><div class="trk" id="trk">${grp(false)}${grp(true)}</div></div>`;
@@ -192,7 +200,7 @@ function build(){
   const open=[...document.querySelectorAll('details.prob[open]')].map(d=>d.id),subs=[...document.querySelectorAll('details.prob details.sub:not(.gen):not(.simd)[open]')].map(d=>d.closest('details.prob').id);
   const de=document.documentElement;de.lang=mode==='en'?'en':'ar';de.dir=mode==='en'?'ltr':'rtl';de.dataset.mode=mode;
   document.title=mode==='en'?'Bebras Mawhiba 2026 Companion':mode==='ar'?'رفيق بيبراس موهبة 2026':'رفيق بيبراس موهبة 2026 · Bebras Mawhiba 2026 Companion';
-  $('nav').innerHTML=navHTML();$('v-home').innerHTML=homeHTML();$('v-tracker').innerHTML=trackerShell();$('v-patterns').innerHTML=patternsHTML();$('foot').innerHTML=footHTML();$('tick').innerHTML=tickerHTML();setTick();
+  $('nav').innerHTML=navHTML();$('v-home').innerHTML=homeHTML();$('v-tracker').innerHTML=trackerShell();$('v-patterns').innerHTML=patternsHTML();$('foot').innerHTML=footHTML();$('tick').innerHTML=tickerHTML();setTick();cardsInit();
   $('q').value=qv;$('f').value=fv;render();
   open.forEach(id=>{const d=$(id);if(d)d.open=true});
   subs.forEach(id=>{const d=$(id);if(d){const s=d.querySelector('details.sub:not(.gen):not(.simd)');if(s)s.open=true}});
@@ -207,6 +215,7 @@ function setMode(m){mode=m;try{localStorage.setItem(LKEY,m)}catch(e){}const y=wi
 
 document.addEventListener("click",e=>{
   const tk=e.target.closest("#tkp");if(tk){const p=$("tick").classList.toggle("paused");tk.setAttribute("aria-pressed",p);tk.textContent=p?"▶":"❚❚";return}
+  const pt=e.target.closest("[data-pat]");if(pt){const i=+pt.dataset.pat,card=pt.closest(".pc"),o=!card.classList.contains("open");card.classList.toggle("open",o);pt.setAttribute("aria-expanded",o);$("pc-"+i).hidden=!o;o?patOpen.add(i):patOpen.delete(i);return}
   const lg=e.target.closest("[data-lang]");if(lg){setMode(lg.dataset.lang);return}
   const b=e.target.closest(".lvb");
   if(b){e.preventDefault();e.stopPropagation();const p=P.find(x=>x.id===b.dataset.p),i=+b.dataset.i;st[p.id]=st[p.id]||{};st[p.id][i]=nextS[cur(p,i)];save();b.dataset.s=st[p.id][i];const d=b.closest("details");d.querySelector(".cnt").textContent=p.lv.filter((_,k)=>cur(p,k)==="solved").length+"/4";const t=d.querySelector(`.ltab[data-lt="${p.id}:${i}"]`);if(t)t.dataset.s=st[p.id][i];renderProg();return}

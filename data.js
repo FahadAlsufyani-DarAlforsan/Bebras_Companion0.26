@@ -137,6 +137,18 @@ const PAT=[
 ["الفحص قبل الإدخال","الإجابات المُدخلة على المنصة تُحتسب، فتحقق من كل مدخل ذهنياً أولاً.","Check before you submit","Answers entered on the platform are counted, so verify each entry mentally first."]
 ];
 
+/* تلميحات تقرّب مفهوم كل نمط: [أيقونة، فكرة قريبة، سؤال لنفسك، ابدأ بـ] — كل بند [عربي، إنجليزي] */
+const PATH=[
+["🧩",["ترتيب غرفة كبيرة: لا تُرتّبها دفعة واحدة، بل رفّاً رفّاً.","Tidying a big room: one shelf at a time, not everything at once."],["ما أصغر جزء أستطيع حلّه الآن؟ وكيف أضمّ الأجزاء بعد ذلك؟","What is the smallest part I can solve right now? How will I merge the parts afterwards?"],["قسّم المسألة إلى مراحل أو حالات وسمِّ كل جزء باسم.","Split the problem into stages or cases and give each part a name."]],
+["🕸️",["خريطة المترو: لا تهمّ المسافات الحقيقية، بل المحطات والخطوط بينها.","A metro map: real distances don't matter, only the stations and the lines between them."],["من هي «العقد» هنا؟ وماذا يعني كل «سهم» بينها؟","Who are the “nodes” here? What does each “arrow” between them mean?"],["ارسم دائرة لكل عنصر وسهماً لكل علاقة قبل أي حساب.","Draw a circle for each item and an arrow for each relation before any calculation."]],
+["📝",["اتّباع وصفة طبخ: تنفّذ خطوة وتدوّن ما تغيّر قبل التي بعدها.","Following a recipe: do a step and note what changed before the next one."],["ماذا تغيّر بعد هذه الخطوة؟ وهل سجّلتُ الحالة الجديدة؟","What changed after this step? Did I write down the new state?"],["ارسم جدولاً: سطر لكل خطوة وعمود لكل متغيّر.","Draw a table: one row per step, one column per variable."]],
+["🔎",["حلّ السودوكو: تبدأ بالخانة التي لا تحتمل إلا رقماً واحداً.","Solving sudoku: start with the cell that allows only one number."],["أي اختيار له أقل عدد من الاحتمالات؟ وماذا أفعل إن تعارض؟","Which choice has the fewest options? What do I do if it leads to a conflict?"],["جرّب، فإن تعارض فارجع إلى آخر اختيار وغيّره.","Try it; if it conflicts, go back to your last choice and change it."]],
+["⏪",["متاهة: أحياناً يكون أسهل أن تتتبّع الطريق من المخرج إلى المدخل.","A maze: sometimes it's easier to trace the path from the exit back to the entrance."],["ما الخطوة الأخيرة التي أنتجت هذا الناتج بالضبط؟","Which last step produced exactly this result?"],["اكتب الهدف أولاً، ثم تراجع خطوة خطوة نحو البداية.","Write the target first, then step back one move at a time toward the start."]],
+["🚫",["ترتيب المقاعد: شرط «لا يجلس بجانب فلان» يضيّق الخيارات أسرع من غيره.","Seating plan: a “must not sit next to X” rule narrows the options faster than any other."],["من أو ما الذي يجب ألا يحدث له شيء؟ وماذا يترتب على ذلك للبقية؟","Who or what must not be affected? What follows for everyone else?"],["اعزل الممنوعات أولاً، ثم وزّع الباقي على ما تبقّى.","Set the forbidden cases aside first, then place the rest in what remains."]],
+["🎒",["ورقة ملاحظات تحمل رقماً مؤقتاً أثناء عملية حسابية طويلة.","A sticky note holding a number temporarily during a long calculation."],["هل أحتاج إلى حفظ قيمة مؤقتة أثناء النقل أو التبديل؟","Do I need to hold a temporary value while moving or swapping?"],["سمِّ الحامل، وحدّد متى يُملأ ومتى يُفرَّغ.","Name the carrier and decide when it gets filled and when it gets emptied."]],
+["✅",["مراجعة الرسالة قبل الضغط على «إرسال»: بعده لا رجعة.","Rereading a message before pressing “Send”: afterwards there's no taking it back."],["لو كانت هذه إجابتي النهائية، فهل أثق بها؟ هل جرّبتها على حالة صغيرة؟","If this were my final answer, would I trust it? Did I test it on a small case?"],["طبّق الإجابة على مثال صغير قبل إدخالها.","Apply the answer to a small example before entering it."]]
+];
+
 /* استراتيجيات مقترحة خاصة بكل مستوى (للمستويات التي لا أملك لها حلاً موثّقاً بالتفصيل).
    هي اقتراح مني مبني على نوع المسألة وتدرّج المستويات، وليست من حلولي المسجّلة. */
 const PLAN={
