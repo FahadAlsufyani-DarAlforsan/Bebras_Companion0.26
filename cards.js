@@ -41,7 +41,7 @@ function cardsHTML(){
     </div>
     <div class="sc-msg" id="sc-msg" role="status" aria-live="polite"></div>
   </div>
-  <p class="sc-note">${B("للتدريب: افتح <b dir=\"ltr\">english.bebrasksa.org</b> ← اضغط <b dir=\"ltr\">Start a contest</b> ← أدخل كود الطالب لخوض الاختبار التجريبي (وضع التدريب).","To practice: open <b>english.bebrasksa.org</b> → tap <b>Start a contest</b> → enter the Student Code to take the pilot test (training mode).")}</p>
+  <p class="sc-note">${left("2026-11-29")>=0?B("للتدريب: افتح <b dir=\"ltr\">english.bebrasksa.org</b> ← اضغط <b dir=\"ltr\">Start a contest</b> ← أدخل كود الطالب لخوض الاختبار التجريبي (وضع التدريب).","To practice: open <b>english.bebrasksa.org</b> → tap <b>Start a contest</b> → enter the Student Code to take the pilot test (training mode)."):B("احتفظ بكود الطالب للاختبار الرسمي: السبت 5 ديسمبر 2026، 2:00 م، على <b dir=\"ltr\">english.bebrasksa.org</b>.","Keep your Student Code for the official exam: Sat Dec 5, 2026, 2:00 PM, at <b>english.bebrasksa.org</b>.")}</p>
   </section>`;
 }
 
@@ -94,7 +94,7 @@ function cardsInit(){
   $("sc-aPng").onclick=async()=>{try{await saveFile(safeName()+".png",await pngBlob());say(ST("تم تجهيز اللقطة (PNG).","Image (PNG) is ready."))}catch(e){say(ST("تعذّر إنشاء الصورة.","Could not create the image."),1)}};
   $("sc-aPdf").onclick=async()=>{try{await saveFile(safeName()+".pdf",await pdfBlob());say(ST("تم تجهيز ملف PDF.","PDF is ready."))}catch(e){say(ST("تعذّر إنشاء PDF.","Could not create the PDF."),1)}};
   $("sc-aShare").onclick=async()=>{
-    const m=STU[SC.i],text="بطاقة الطالب · بيبراس موهبة 2026 – 2027 / Student Card\n"+m.ar+" ("+m.en+")\n"+m.ga+" · "+m.ge+"\nكود الطالب / Student Code: "+m.c+"\nenglish.bebrasksa.org → Start a contest";
+    const m=STU[SC.i],text="بطاقة الطالب · بيبراس موهبة 2026 – 2027 / Student Card\n"+m.ar+" ("+m.en+")\n"+m.ga+" · "+m.ge+"\nكود الطالب / Student Code: "+m.c+"\nenglish.bebrasksa.org";
     try{if(navigator.share){let data={title:"بطاقة الطالب",text};
         try{const f=new File([await pngBlob()],safeName()+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))data={title:"بطاقة الطالب",text,files:[f]}}catch(e){}
         await navigator.share(data);say(ST("تمت المشاركة ✓","Shared ✓"));return}}catch(e){if(e&&e.name==="AbortError")return}

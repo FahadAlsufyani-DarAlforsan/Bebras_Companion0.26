@@ -48,6 +48,18 @@ function homeHTML(){
 <div class="callout">${reg}</div></div>
 <div class="sponsor"><div class="sl"><b>${S("الراعي الرسمي","Official Sponsor")}</b><p>${B("موهبة — المؤسسة المنظِّمة للمسابقة.","Mawhiba — the organization running the contest.")}</p></div><img src="logo-mawhiba.png" alt="Mawhiba"></div>
 
+${el0>=0?`<section class="card" id="exam-tips"><h2 style="margin-top:0">${S("🎯 نصائح لأداء الاختبار الرسمي","🎯 Tips for the official exam")}</h2><p class="mut">${B(el0===0?"اختبارك اليوم، السبت 5 ديسمبر، الساعة 2:00 م.":"السبت 5 ديسمبر 2026، الساعة 2:00 م · 60 دقيقة"+cd(el0),el0===0?"Your exam is today, Saturday Dec 5, at 2:00 PM.":"Saturday Dec 5, 2026, 2:00 PM · 60 minutes"+cd(el0))}</p>
+<h3>${S("قبل الاختبار","Before the exam")}</h3><ul class="mut">
+<li>${B("جرّب الدخول مسبقاً بجهازك وإنترنتك، واشحن الجهاز، وأغلق التطبيقات الأخرى.","Test your login ahead of time on your device and connection, charge it, and close other apps.")}</li>
+<li>${B("جهّز <b>كود الطالب</b> (انسخه من بطاقتك أدناه) وورقة وقلماً لتتبّع الحل.","Have your <b>Student Code</b> ready (copy it from your card below) plus paper and a pen to trace solutions.")}</li>
+<li>${B("ادخل قبل الموعد بدقائق، في مكان هادئ وبلا مقاطعات.","Log in a few minutes early, in a quiet place with no interruptions.")}</li></ul>
+<h3>${S("أثناء الاختبار","During the exam")}</h3><ul class="mut">
+<li>${B("المدة 60 دقيقة والمسائل عشر (40 نقطة لكل مسألة): خصّص لكل مسألة نحو 5–6 دقائق تقريباً، وأبقِ وقتاً للمراجعة.","60 minutes for ten problems (40 points each): budget roughly 5–6 minutes per problem and keep time to review.")}</li>
+<li>${B("ابدأ بالمسائل التي تفهمها، وإن علقت في مسألة فانتقل وارجع إليها.","Start with the problems you understand; if you get stuck, move on and come back.")}</li>
+<li>${B("إن كنت واثقاً من المستوى الرابع فأجب عنه مباشرة لتنال الـ40 كاملة.","If you're confident about level 4, answer it directly to earn the full 40.")}</li>
+<li>${B("تتبّع الحل على الورق قبل الإدخال؛ الإجابات المُدخلة تُحتسب، فتحقق منها ذهنياً.","Trace on paper before entering; entered answers count, so verify them mentally.")}</li>
+<li>${B("لا تُسلّم قبل أن تراجع؛ فالمحاولة واحدة ولا يُعاد فتح الاختبار بعد التسليم.","Don't submit before reviewing: there is one attempt and the test can't be reopened after submission.")}</li></ul>
+<h3>${S("إن واجهتك مشكلة","If something goes wrong")}</h3><p class="mut">${B("حدّث المتصفح أو جرّب جهازاً آخر، وتواصل فوراً مع الدعم عبر واتساب فقط: <b>920014025</b>.","Refresh the browser or try another device, and contact support immediately via WhatsApp only: <b>920014025</b>.")}</p></section>`:""}
 ${cardsHTML()}
 
 <h2>${S("ما هي بيبراس موهبة؟","What is Bebras Mawhiba?")}</h2>
@@ -71,10 +83,10 @@ ${left("2026-12-05")>=0?`<p class="mut">${B("الاختبار الرسمي: ال
 <div class="grid g4">${why.map(w=>`<div class="card"><div class="ico">${w[0]}</div><h3>${B(w[1],w[2])}</h3><p class="mut">${B(w[3],w[4])}</p></div>`).join('')}</div>
 
 <h2>${S("روابط مهمة","Important links")}</h2>
-<div class="grid g2 linkc"><div class="card"><h3>${S("التدريب والاختبار التجريبي","Practice & pilot test")}</h3><p><a href="https://english.bebrasksa.org/" target="_blank" rel="noopener">english.bebrasksa.org</a> · <a href="https://arabic.bebrasksa.org/" target="_blank" rel="noopener">arabic.bebrasksa.org</a></p><ol class="mut">
-<li>${B("افتح الرابط، ثم اضغط <b>«Start a contest»</b> لدخول وضع التدريب (الاختبار التجريبي).","Open the link, then tap <b>“Start a contest”</b> to enter training mode (the pilot test).")}</li>
+<div class="grid g2 linkc"><div class="card"><h3>${pl0>=0?S("التدريب والاختبار التجريبي","Practice & pilot test"):S("منصة الاختبار","Exam platform")}</h3><p><a href="https://english.bebrasksa.org/" target="_blank" rel="noopener">english.bebrasksa.org</a> · <a href="https://arabic.bebrasksa.org/" target="_blank" rel="noopener">arabic.bebrasksa.org</a></p><ol class="mut">
+<li>${pl0>=0?B("افتح الرابط، ثم اضغط <b>«Start a contest»</b> لدخول وضع التدريب (الاختبار التجريبي).","Open the link, then tap <b>“Start a contest”</b> to enter training mode (the pilot test)."):B("انتهى الاختبار التجريبي في 29 نوفمبر. للاختبار الرسمي افتح الرابط في الموعد واتبع تعليمات موهبة على الشاشة.","The pilot test ended on Nov 29. For the official exam, open the link at the scheduled time and follow Mawhiba's on-screen instructions.")}</li>
 <li>${B("أدخل <b>كود الطالب</b> الخاص بك في خانة <b>Input the contest code</b>.","Enter your own <b>Student Code</b> in the <b>Input the contest code</b> field.")}</li>
-<li>${B("المفترض أن يظهر <b>اسمك وبياناتك الصحيحة</b> مع <b>نموذج 2025–2026</b> للتدريب.","Your <b>name and correct details</b> should appear, with the <b>2025–2026 practice model</b>.")}</li></ol>
+${pl0>=0?`<li>${B("المفترض أن يظهر <b>اسمك وبياناتك الصحيحة</b> مع <b>نموذج 2025–2026</b> للتدريب.","Your <b>name and correct details</b> should appear, with the <b>2025–2026 practice model</b>.")}</li>`:""}</ol>
 <p class="mut">${B("إن لم يدخل: حدّث المتصفح، أو احذف ملفات الكوكيز المؤقتة، أو جرّب جهازاً آخر بالرابط نفسه. للدعم على مدار الساعة عبر واتساب فقط: 920014025.","If it won't open: refresh the browser, clear temporary cookies, or try another device with the same link. 24/7 support via WhatsApp only: 920014025.")}</p>
 <p class="mut">${B("بحسب إفادة فريق موهبة للتدريب بكود الطالب، وبيانات الموقع الرسمي bebrasksa.org.","Per Mawhiba team guidance on practicing with the Student Code, and the official site bebrasksa.org.")}</p></div><div class="card"><h3>${S("التسجيل","Registration")}</h3><p><a href="https://bebrasksa.org/bebras-register" target="_blank" rel="noopener">bebrasksa.org/bebras-register</a></p></div></div>`;
 }
@@ -147,6 +159,8 @@ function tickItems(){
   const it=[];const pl=left("2026-11-29"),el=left("2026-12-05");
   if(pl>=0)it.push(["r",["قيد التدريب · اختبار تجريبي حتى 29 نوفمبر 2026"+(pl===0?" (آخر يوم)":pl<=7?` (متبقٍّ ${pl===1?"يوم":pl===2?"يومان":pl+" أيام"})`:""),"In training · pilot test until Nov 29, 2026"+(pl===0?" (last day)":pl<=7?` (${pl} day(s) left)`:"")]]);
   if(el>=0)it.push(["n",["الاختبار الرسمي: السبت 5 ديسمبر 2026 · 2:00 م · 60 دقيقة · عن بُعد","Official exam: Sat, Dec 5, 2026 · 2:00 PM · 60 min · online"]]);
+  if(el>=0&&pl<0)it.push(["t",["نصيحة الاختبار: 60 دقيقة لعشر مسائل (≈5–6 دقائق لكل مسألة)، ابدأ بما تفهمه وراجع قبل التسليم، فالمحاولة واحدة","Exam tip: 60 minutes for ten problems (≈5–6 min each) — start with what you understand and review before submitting; one attempt only"]]);
+  if(el>=0&&pl<0)it.push(["t",["قبل السبت: جرّب الدخول بجهازك، جهّز كود الطالب وورقة وقلماً، وادخل قبل 2:00 م بدقائق","Before Saturday: test your login, have your Student Code, paper and pen ready, and log in a few minutes before 2:00 PM"]]);
   if(left("2027-02-05")>=0)it.push(["n",["إعلان النتائج 5 يناير 2027 · تسليم الميداليات 5 فبراير 2027","Results Jan 5, 2027 · Medals Feb 5, 2027"]]);
   if(pl>=0)it.push(["n",["للتدريب: افتح english.bebrasksa.org ← اضغط Start a contest ← أدخل كود الطالب لخوض الاختبار التجريبي (وضع التدريب)","To practice: open english.bebrasksa.org → tap Start a contest → enter your Student Code to take the pilot test (training mode)"]]);
   if(pl>=0)it.push(["t",["لم يدخل الكود؟ حدّث المتصفح، أو احذف الكوكيز المؤقتة، أو جرّب جهازاً آخر. الدعم 24/7 عبر واتساب: 920014025","Can't log in? Refresh, clear temporary cookies, or try another device. 24/7 WhatsApp support: 920014025"]]);
