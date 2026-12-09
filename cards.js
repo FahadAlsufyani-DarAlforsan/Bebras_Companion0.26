@@ -41,7 +41,7 @@ function cardsHTML(){
     </div>
     <div class="sc-msg" id="sc-msg" role="status" aria-live="polite"></div>
   </div>
-  <p class="sc-note">${left("2026-11-29")>=0?B("للتدريب: افتح <b dir=\"ltr\">english.bebrasksa.org</b> ← اضغط <b dir=\"ltr\">Start a contest</b> ← أدخل كود الطالب لخوض الاختبار التجريبي (وضع التدريب).","To practice: open <b>english.bebrasksa.org</b> → tap <b>Start a contest</b> → enter the Student Code to take the pilot test (training mode)."):B("احتفظ بكود الطالب: الاختبار الرسمي السبت 5 ديسمبر 2026، الدخول من <b>2:00 إلى 2:15 م</b> فقط، ثم 60 دقيقة من لحظة الدخول.","Keep your Student Code: official exam Sat Dec 5, 2026, entry <b>2:00–2:15 PM</b> only, then 60 minutes from the moment you enter.")}</p>
+  <p class="sc-note">${B("شكراً لمشاركتك الفاعلة في بيبراس موهبة 2026. إعلان النتائج: 5 يناير 2027.","Thank you for your active participation in Bebras Mawhiba 2026. Results announcement: Jan 5, 2027.")}</p>
   </section>`;
 }
 
@@ -94,7 +94,7 @@ function cardsInit(){
   $("sc-aPng").onclick=async()=>{try{await saveFile(safeName()+".png",await pngBlob());say(ST("تم تجهيز اللقطة (PNG).","Image (PNG) is ready."))}catch(e){say(ST("تعذّر إنشاء الصورة.","Could not create the image."),1)}};
   $("sc-aPdf").onclick=async()=>{try{await saveFile(safeName()+".pdf",await pdfBlob());say(ST("تم تجهيز ملف PDF.","PDF is ready."))}catch(e){say(ST("تعذّر إنشاء PDF.","Could not create the PDF."),1)}};
   $("sc-aShare").onclick=async()=>{
-    const m=STU[SC.i],text="بطاقة الطالب · بيبراس موهبة 2026 – 2027 / Student Card\n"+m.ar+" ("+m.en+")\n"+m.ga+" · "+m.ge+"\nكود الطالب / Student Code: "+m.c+"\nالاختبار الرسمي: السبت 5 ديسمبر، الدخول 2:00–2:15 م / Official exam: Sat Dec 5, entry 2:00–2:15 PM\narabic.bebrasksa.org · english.bebrasksa.org";
+    const m=STU[SC.i],text="بطاقة الطالب · بيبراس موهبة 2026 – 2027 / Student Card\n"+m.ar+" ("+m.en+")\n"+m.ga+" · "+m.ge+"\nكود الطالب / Student Code: "+m.c+"\nشكراً لمشاركتك الفاعلة · إعلان النتائج: 5 يناير 2027 / Thank you for participating · Results: Jan 5, 2027\narabic.bebrasksa.org · english.bebrasksa.org";
     try{if(navigator.share){let data={title:"بطاقة الطالب",text};
         try{const f=new File([await pngBlob()],safeName()+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))data={title:"بطاقة الطالب",text,files:[f]}}catch(e){}
         await navigator.share(data);say(ST("تمت المشاركة ✓","Shared ✓"));return}}catch(e){if(e&&e.name==="AbortError")return}
