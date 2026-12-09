@@ -1,5 +1,5 @@
-رفيق بيبراس موهبة 2026 — الإصدار v11.25.5 (3 ديسمبر 2026)
-Bebras Mawhiba 2026 Companion — release v11.25.5 (Dec 3, 2026)
+رفيق بيبراس موهبة 2026 — الإصدار v11.26.1 (3 ديسمبر 2026)
+Bebras Mawhiba 2026 Companion — release v11.26.1 (Dec 3, 2026)
 
 طريقة الرفع إلى GitHub Pages / Upload to GitHub Pages
 1) احذف من المستودع الملفات القديمة (بما فيها card-01.jpg … card-21.jpg ومجلد img إن وُجد).
@@ -12,7 +12,7 @@ Bebras Mawhiba 2026 Companion — release v11.25.5 (Dec 3, 2026)
 index.html · app.js · cards.js · cards-data.js · data.js · i18n.js · viz.js
 الصور / images: logo-*.png · wm-full.png · th-*.png · beaver-anim.png · <hash>.jpg (بطاقات الطلاب / student cards)
 
-ما الجديد في v11.25.5 / What's new
+ما الجديد في v11.26.1 / What's new
 - نافذة الدخول للاختبار الرسمي (السبت 5 ديسمبر، 2:00–2:15 م بتوقيت المملكة، ثم 60 دقيقة من لحظة الدخول) في الرئيسية والشريط والجدول وبطاقة الطالب.
 - بطاقة عبدالعزيز فيصل الطايل (الصف الخامس أ).
 - شرح آلية حساب الوقت بأمثلة، حالة الدخول الحية (مفتوح/مغلق)، وأزرار الدخول بالعربية والإنجليزية.

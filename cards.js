@@ -24,17 +24,16 @@ function cardsHTML(){
   STU.forEach((m,i)=>{if(m.ga!==g){if(g)opts+="</optgroup>";g=m.ga;opts+=`<optgroup label="${ST(m.ga,m.ge)}">`}
     opts+=`<option value="${i}"${i===SC.i?" selected":""}>${m.x?"⭐ ":""}${scName(m)}</option>`});opts+="</optgroup>";
   return `<section class="sc" id="sc" aria-labelledby="sc-h">
-  <div class="sc-head"><div class="sc-ico" aria-hidden="true">🪪</div><div><h2 id="sc-h">${S("احصل على بطاقتك","Get your student card")}</h2>
-  <p>${B("اختر اسمك من القائمة لتظهر بطاقتك وفيها <b>كود الطالب</b> الذي تدخل به إلى التدريب والاختبار التجريبي.","Pick your name from the list to see your card with the <b>Student Code</b> you use for practice and the pilot test.")}</p></div></div>
+  <div class="sc-head"><div class="sc-ico" aria-hidden="true">🪪</div><div><h2 id="sc-h">${S("بطاقات المشاركين","Participant cards")}</h2>
+  <p>${B("اختر اسمك من القائمة لتظهر بطاقة مشاركتك في بيبراس موهبة 2026، ويمكنك حفظها أو مشاركتها.","Pick your name from the list to see your Bebras Mawhiba 2026 participation card; you can save or share it.")}</p></div></div>
   <label class="sc-l" for="sc-sel">${S("اختر الاسم","Choose your name")}</label>
   <select id="sc-sel"><option value="" disabled${SC.i<0?" selected":""}>${ST("— اختر اسم الطالب —","— Choose the student —")}</option>${opts}</select>
   <div class="sc-empty${SC.i>=0?" sc-hide":""}" id="sc-empty">${S("اختر اسمك لتظهر بطاقتك 👆","Choose your name to see your card 👆")}</div>
   <div id="sc-view" class="${SC.i>=0?"":"sc-hide"}">
     <div class="sc-frame" id="sc-frame"><img id="sc-img" alt="" draggable="false"></div>
     <div class="sc-info"><div class="sc-n" id="sc-inA"></div><div class="sc-e" id="sc-inE"></div>
-      <div class="sc-code"><button id="sc-cpy" type="button">${ST("نسخ","Copy")}</button><b id="sc-inC"></b></div></div>
+      </div>
     <div class="sc-acts">
-      <button class="scb" id="sc-aCopy"><span>${S("نسخ الكود","Copy code")}</span></button>
       <button class="scb" id="sc-aPng"><span>${S("لقطة شاشة PNG","Image (PNG)")}</span></button>
       <button class="scb" id="sc-aPdf"><span>${S("تحميل PDF","Download PDF")}</span></button>
       <button class="scb ghost" id="sc-aShare"><span>${S("مشاركة","Share")}</span></button>
@@ -55,7 +54,7 @@ function cardsInit(){
     fr.classList.remove("in");void fr.offsetWidth;fr.classList.add("in");
     $("sc-inA").textContent=(m.x?"⭐ "+ST("خبير","Expert")+" · ":"")+(mode==="en"?m.en:m.ar);
     $("sc-inE").textContent=(mode==="ar"?m.ga:(mode==="en"?m.ge:m.en+" · "+m.ge+" · "+m.ga));
-    $("sc-inC").textContent=m.c;say("");
+    say("");
   }
   $("sc-sel").addEventListener("change",async()=>{
     const i=+$("sc-sel").value;if(SC.busy||isNaN(i))return;SC.busy=true;
@@ -69,8 +68,6 @@ function cardsInit(){
     try{await navigator.clipboard.writeText(t);return true}catch(e){}
     try{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;opacity:0;top:0;left:0";document.body.appendChild(a);a.select();a.setSelectionRange(0,99);const ok=document.execCommand("copy");a.remove();return ok}catch(e){return false}
   }
-  async function copyCode(){const c=STU[SC.i].c;say((await copyText(c))?ST("تم نسخ الكود ","Code copied ")+c+" ✓":ST("تعذّر النسخ تلقائياً — الكود: ","Could not copy automatically — code: ")+c)}
-  $("sc-aCopy").onclick=copyCode;$("sc-cpy").onclick=copyCode;
   const bytes=async i=>{if(SC.cache[i])return SC.cache[i];const r=await fetch(scSrc(i));if(!r.ok)throw new Error("fetch");return SC.cache[i]=new Uint8Array(await r.arrayBuffer())};
   async function pngBlob(){const b=await bytes(SC.i),url=URL.createObjectURL(new Blob([b],{type:"image/jpeg"}));
     try{return await new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);c.toBlob(x=>x?res(x):rej(new Error("png")),"image/png")};im.onerror=()=>rej(new Error("img"));im.src=url})}finally{URL.revokeObjectURL(url)}}
@@ -94,7 +91,7 @@ function cardsInit(){
   $("sc-aPng").onclick=async()=>{try{await saveFile(safeName()+".png",await pngBlob());say(ST("تم تجهيز اللقطة (PNG).","Image (PNG) is ready."))}catch(e){say(ST("تعذّر إنشاء الصورة.","Could not create the image."),1)}};
   $("sc-aPdf").onclick=async()=>{try{await saveFile(safeName()+".pdf",await pdfBlob());say(ST("تم تجهيز ملف PDF.","PDF is ready."))}catch(e){say(ST("تعذّر إنشاء PDF.","Could not create the PDF."),1)}};
   $("sc-aShare").onclick=async()=>{
-    const m=STU[SC.i],text="بطاقة الطالب · بيبراس موهبة 2026 – 2027 / Student Card\n"+m.ar+" ("+m.en+")\n"+m.ga+" · "+m.ge+"\nكود الطالب / Student Code: "+m.c+"\nشكراً لمشاركتك الفاعلة · إعلان النتائج: 5 يناير 2027 / Thank you for participating · Results: Jan 5, 2027\narabic.bebrasksa.org · english.bebrasksa.org";
+    const m=STU[SC.i],text="بطاقة الطالب · بيبراس موهبة 2026 – 2027 / Student Card\n"+m.ar+" ("+m.en+")\n"+m.ga+" · "+m.ge+(m.c?"\nكود الطالب / Student Code: "+m.c:"")+"\nشكراً لمشاركتك الفاعلة · إعلان النتائج: 5 يناير 2027 / Thank you for participating · Results: Jan 5, 2027\narabic.bebrasksa.org · english.bebrasksa.org";
     try{if(navigator.share){let data={title:"بطاقة الطالب",text};
         try{const f=new File([await pngBlob()],safeName()+".png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))data={title:"بطاقة الطالب",text,files:[f]}}catch(e){}
         await navigator.share(data);say(ST("تمت المشاركة ✓","Shared ✓"));return}}catch(e){if(e&&e.name==="AbortError")return}
